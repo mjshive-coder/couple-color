@@ -58,7 +58,7 @@ export default defineConfig({
   ],
 
   integrations: [
-    sitemap({ filter: (page) => !/^\/thanks\/?$/.test(new URL(page).pathname) }),
+    sitemap({ filter: (page) => !/^\/(thanks|welcome)\/?$/.test(new URL(page).pathname) }),
     mdx(),
     icon({
       // Local SVG icons (used as <Icon name="file-name" />) live next to the other assets.

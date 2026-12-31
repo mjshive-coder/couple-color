@@ -20,6 +20,16 @@ const included = [
   'Launch on your domain',
 ];
 
+// Stripe Payment Links (live mode). Leave a value empty to hide that payment button.
+const stripeLinks: Record<string, string> = {
+  starter: 'https://buy.stripe.com/6oU4gs1gU3gK2WUazo3cc03',
+  business: 'https://buy.stripe.com/3cI9AMf7K6sWeFC9vk3cc04',
+  growth: 'https://buy.stripe.com/6oUeV63p29F89li8rg3cc05',
+  care: 'https://buy.stripe.com/aFa4gs0cQ2cGdByazo3cc00',
+  careplus: 'https://buy.stripe.com/eVqcMY0cQ8B47da36W3cc01',
+  social: 'https://buy.stripe.com/5kQ28k2kY18CdBy7nc3cc02',
+};
+
 const builds = [
   {
     name: 'Starter',
@@ -29,6 +39,8 @@ const builds = [
     items: ['Up to 5 pages', 'About 2 weeks', '2 revision rounds'],
     highlight: false,
     button: 'Start with Starter',
+    key: 'starter',
+    deposit: '$600',
   },
   {
     name: 'Business',
@@ -38,6 +50,8 @@ const builds = [
     items: ['Up to 10 pages', 'About 3 weeks', '3 revision rounds'],
     highlight: true,
     button: 'Start with Business',
+    key: 'business',
+    deposit: '$1,000',
   },
   {
     name: 'Growth',
@@ -47,12 +61,15 @@ const builds = [
     items: ['Up to 15 pages', 'About 4 weeks', '3 revision rounds'],
     highlight: false,
     button: 'Start with Growth',
+    key: 'growth',
+    deposit: '$1,700',
   },
 ];
 
 const care = [
   {
     name: 'Care',
+    key: 'care',
     price: '$39',
     badge: '',
     description: 'Keep your website online, secure, and up to date.',
@@ -61,6 +78,7 @@ const care = [
   },
   {
     name: 'Care Plus',
+    key: 'careplus',
     price: '$59',
     badge: '',
     description: 'More time for regular updates as your business changes.',
@@ -69,6 +87,7 @@ const care = [
   },
   {
     name: 'Care + Social',
+    key: 'social',
     price: '$149',
     badge: 'The “always there” plan',
     description: 'I look after both your website and your social media presence.',
@@ -153,9 +172,28 @@ const addons = [
             >
               {p.button}
             </a>
+            {stripeLinks[p.key] && (
+              <a
+                href={stripeLinks[p.key]}
+                class="mt-3 rounded-full border border-[#5F7F6E] px-5 py-3 text-center font-medium text-[#476455] transition hover:bg-[#F6F1E9]"
+              >
+                Pay 50% deposit ({p.deposit})
+              </a>
+            )}
           </article>
         ))
       }
+    </div>
+    <div class="mx-auto mt-6 max-w-2xl text-center text-sm leading-6 text-muted">
+      <p>
+        Start with a free homepage mockup. The 50% deposit is only paid after you approve the mockup and decide to move
+        forward.
+      </p>
+      <p class="mt-2">
+        Founding clients: use code <strong class="text-heading">FOUNDING30</strong> at checkout for 30% off (first 5
+        clients).
+      </p>
+      <p class="mt-2">Payments are processed securely by Stripe.</p>
     </div>
     <div class="mt-8 rounded-2xl bg-[#F6F1E9] p-6 sm:p-8">
       <h3 class="mb-5 text-center text-xl font-semibold text-heading">Every build includes</h3>
@@ -225,17 +263,31 @@ const addons = [
                   <li class="flex gap-3 leading-6"><span class="check" aria-hidden="true">✓</span><span>{item}</span></li>
                 ))}
               </ul>
-              <a
-                href="/contact"
-                class:list={[
-                  'rounded-full px-5 py-3 text-center font-medium transition',
-                  p.highlight
-                    ? 'bg-[#476455] text-white hover:bg-[#3b5447]'
-                    : 'border border-[#5F7F6E] text-[#476455] hover:bg-[#F6F1E9]',
-                ]}
-              >
-                Ask about {p.name}
-              </a>
+              {stripeLinks[p.key] ? (
+                <a
+                  href={stripeLinks[p.key]}
+                  class:list={[
+                    'rounded-full px-5 py-3 text-center font-medium transition',
+                    p.highlight
+                      ? 'bg-[#476455] text-white hover:bg-[#3b5447]'
+                      : 'border border-[#5F7F6E] text-[#476455] hover:bg-[#F6F1E9]',
+                  ]}
+                >
+                  Start plan
+                </a>
+              ) : (
+                <a
+                  href="/contact"
+                  class:list={[
+                    'rounded-full px-5 py-3 text-center font-medium transition',
+                    p.highlight
+                      ? 'bg-[#476455] text-white hover:bg-[#3b5447]'
+                      : 'border border-[#5F7F6E] text-[#476455] hover:bg-[#F6F1E9]',
+                  ]}
+                >
+                  Ask about {p.name}
+                </a>
+              )}
             </article>
           ))
         }
@@ -243,6 +295,7 @@ const addons = [
       <p class="mt-8 text-center text-lg">
         Prefer to skip a monthly plan? Edits without a care plan are <strong>$75/hour</strong>.
       </p>
+      <p class="mt-2 text-center text-sm text-muted">Payments are processed securely by Stripe.</p>
     </div>
   </section>
 
