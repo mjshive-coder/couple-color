@@ -99,7 +99,7 @@ const offerSchema = {
       price: '1499',
       priceCurrency: 'USD',
       description: 'One-time website package for established businesses that want full ownership.',
-      url: new URL('/contact?plan=own-it', SITE.site).toString(),
+      url: new URL('/contact/?plan=own-it', SITE.site).toString(),
     },
     {
       '@type': 'Offer',
@@ -107,7 +107,7 @@ const offerSchema = {
       price: '99',
       priceCurrency: 'USD',
       description: '$299 setup + $99/mo. 12-month minimum, then month-to-month.',
-      url: new URL('/contact?plan=hands-off', SITE.site).toString(),
+      url: new URL('/contact/?plan=hands-off', SITE.site).toString(),
     },
     {
       '@type': 'Offer',
@@ -115,7 +115,7 @@ const offerSchema = {
       price: '149',
       priceCurrency: 'USD',
       description: '$299 setup + $149/mo. 12-month minimum, then month-to-month.',
-      url: new URL('/contact?plan=local-presence', SITE.site).toString(),
+      url: new URL('/contact/?plan=local-presence', SITE.site).toString(),
     },
   ],
 };
@@ -169,7 +169,7 @@ const offerSchema = {
               ))}
             </dl>
             <a
-              href={`/contact?plan=${plan.slug}`}
+              href={`/contact/?plan=${plan.slug}`}
               class:list={[
                 'rounded-full px-5 py-3 text-center font-medium transition',
                 plan.highlight
