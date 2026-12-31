@@ -43,6 +43,20 @@ const metadata = {
       { type: 'email', name: 'email', label: 'Email', autocomplete: 'email', required: true },
       { type: 'tel', name: 'phone', label: 'Phone (optional)', autocomplete: 'tel' },
       { type: 'text', name: 'current_website', label: 'Current website (optional)', autocomplete: 'url' },
+      {
+        type: 'select',
+        name: 'plan',
+        label: 'Plan',
+        options: [
+          { value: '', label: 'Not sure yet' },
+          { value: 'The "Own It" Package', label: 'The "Own It" Package — $1,499 one-time' },
+          {
+            value: 'The "Hands-Off" Care & Growth Plan',
+            label: 'The "Hands-Off" Care & Growth Plan — $299 setup + $99/mo',
+          },
+          { value: 'The "Local Presence" Plan', label: 'The "Local Presence" Plan — $299 setup + $149/mo' },
+        ],
+      },
     ]}
     textarea={{
       name: 'message',
@@ -65,7 +79,12 @@ const metadata = {
       },
       {
         title: 'Email',
-        description: '<a class="break-all underline hover:text-primary" href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>',
+        description:
+          '<a class="break-all underline hover:text-primary" href="mailto:' +
+          CONTACT_EMAIL +
+          '">' +
+          CONTACT_EMAIL +
+          '</a>',
         icon: 'tabler:mail',
       },
       {
@@ -75,4 +94,24 @@ const metadata = {
       },
     ]}
   />
+
+  <script is:inline>
+    (function () {
+      const plans = {
+        'own-it': 'The "Own It" Package',
+        'hands-off': 'The "Hands-Off" Care & Growth Plan',
+        'local-presence': 'The "Local Presence" Plan',
+      };
+
+      function applyPlanFromQuery() {
+        const select = document.querySelector('select[name="plan"]');
+        if (!select) return;
+        const slug = new URLSearchParams(window.location.search).get('plan');
+        if (slug && plans[slug]) select.value = plans[slug];
+      }
+
+      applyPlanFromQuery();
+      document.addEventListener('astro:page-load', applyPlanFromQuery);
+    })();
+  </script>
 </Layout>

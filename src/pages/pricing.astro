@@ -3,317 +3,202 @@ import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { SITE } from 'astrowind:config';
 
 const metadata = {
   title: 'Pricing',
   description:
-    'Custom websites from Couple Color starting at $1,200, with a free homepage mockup. Optional monthly care plans start at $39/mo with no minimum term.',
+    'Couple Color pricing: The Own It Package is $1,499 one-time. The Hands-Off Care & Growth Plan is $299 setup + $99/mo. The Local Presence Plan is $299 setup + $149/mo.',
 };
 
-const included = [
-  'Free homepage mockup before any deposit',
-  'Mobile-first design',
-  'Fast hosting setup',
-  'SSL security',
-  'Basic on-page SEO',
-  'Contact form',
-  'Launch on your domain',
-];
-
-// Stripe Payment Links (live mode). Leave a value empty to hide that payment button.
-const stripeLinks: Record<string, string> = {
-  starter: 'https://buy.stripe.com/6oU4gs1gU3gK2WUazo3cc03',
-  business: 'https://buy.stripe.com/3cI9AMf7K6sWeFC9vk3cc04',
-  growth: 'https://buy.stripe.com/6oUeV63p29F89li8rg3cc05',
-  care: 'https://buy.stripe.com/aFa4gs0cQ2cGdByazo3cc00',
-  careplus: 'https://buy.stripe.com/eVqcMY0cQ8B47da36W3cc01',
-  social: 'https://buy.stripe.com/5kQ28k2kY18CdBy7nc3cc02',
-};
-
-const builds = [
+const plans = [
   {
-    name: 'Starter',
-    price: '$1,200',
-    founding: '$840',
-    description: 'A focused website for a small business getting started online.',
-    items: ['Up to 5 pages', 'About 2 weeks', '2 revision rounds'],
+    name: 'The "Own It" Package',
+    slug: 'own-it',
+    price: '$1,499',
+    priceNote: 'one-time',
     highlight: false,
-    button: 'Start with Starter',
-    key: 'starter',
-    deposit: '$600',
-  },
-  {
-    name: 'Business',
-    price: '$1,999',
-    founding: '$1,399',
-    description: 'Room to explain your services and show customers what makes you different.',
-    items: ['Up to 10 pages', 'About 3 weeks', '3 revision rounds'],
-    highlight: true,
-    button: 'Start with Business',
-    key: 'business',
-    deposit: '$1,000',
-  },
-  {
-    name: 'Growth',
-    price: '$3,400',
-    founding: '$2,380',
-    description: 'A larger website for businesses with more services, locations, or content.',
-    items: ['Up to 15 pages', 'About 4 weeks', '3 revision rounds'],
-    highlight: false,
-    button: 'Start with Growth',
-    key: 'growth',
-    deposit: '$1,700',
-  },
-];
-
-const care = [
-  {
-    name: 'Care',
-    key: 'care',
-    price: '$39',
-    badge: '',
-    description: 'Keep your website online, secure, and up to date.',
-    items: ['Hosting', 'SSL security', 'Backups', 'Uptime monitoring', 'Up to 30 minutes of edits per month'],
-    highlight: false,
-  },
-  {
-    name: 'Care Plus',
-    key: 'careplus',
-    price: '$59',
-    badge: '',
-    description: 'More time for regular updates as your business changes.',
-    items: ['Everything in Care', 'Up to 1 hour of edits per month', 'One article or page update per month'],
-    highlight: false,
-  },
-  {
-    name: 'Care + Social',
-    key: 'social',
-    price: '$149',
-    badge: 'The “always there” plan',
-    description: 'I look after both your website and your social media presence.',
-    items: [
-      'Everything in Care Plus',
-      'Up to 8 social posts a month across 2 platforms, such as Facebook and Instagram, using your photos and news',
-      'New articles and site updates shared automatically',
-      'Social links and feeds kept current on your site',
+    details: [
+      {
+        label: 'Best for',
+        text: 'Established businesses that rarely change their services and want full ownership.',
+      },
+      {
+        label: 'Includes',
+        text: 'Up to 7 custom pages, mobile-first fast build, local SEO fundamentals, basic CMS access for self-edits.',
+      },
+      {
+        label: 'Optional add-on',
+        text: '$25/mo managed hosting (or free to self-host).',
+      },
+      {
+        label: 'Ad hoc updates',
+        text: '$99 per request (up to 30 minutes of changes).',
+      },
     ],
+  },
+  {
+    name: 'The "Hands-Off" Care & Growth Plan',
+    slug: 'hands-off',
+    price: '$299 setup + $99/mo',
+    priceNote: '',
     highlight: true,
+    badge: 'Most Popular',
+    details: [
+      {
+        label: 'Term',
+        text: '12-month minimum, then month-to-month.',
+      },
+      {
+        label: 'Best for',
+        text: 'Busy owners who want a fresh, locally ranking site without lifting a finger.',
+      },
+      {
+        label: 'Includes',
+        text: 'Everything in Option 1 (hosting, SSL, and security monitoring included), up to 3 website edits/month (no rollover), 1 new SEO article/blog post per month, priority 2-business-day turnaround.',
+      },
+      {
+        label: 'Buyout option',
+        text: 'Own the site outright anytime for $1,499 minus 25% of monthly payments already made ($500 minimum).',
+      },
+    ],
+  },
+  {
+    name: 'The "Local Presence" Plan',
+    slug: 'local-presence',
+    price: '$299 setup + $149/mo',
+    priceNote: '',
+    highlight: false,
+    details: [
+      {
+        label: 'Term',
+        text: '12-month minimum, then month-to-month.',
+      },
+      {
+        label: 'Best for',
+        text: 'Businesses that want their website and social presence working together consistently.',
+      },
+      {
+        label: 'Includes',
+        text: 'Everything in Option 2 (upgraded to up to 5 website edits/month + 1 monthly blog post), automatic cross-posting of the monthly blog post to Google Business Profile and Facebook/Instagram, 2 templated branded social posts/month, and a 1-page monthly traffic & lead snapshot.',
+      },
+    ],
   },
 ];
 
-const addons = [
-  ['Extra page', '$150'],
-  ['Copywriting', '$125 per page'],
-  ['Simple logo', '$300'],
-  ['Local SEO setup', '$250'],
-  ['Google Business Profile setup', '$150'],
-  ['Additional article', '$100'],
-  ['Business email setup', '$75'],
-];
+const offerSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'OfferCatalog',
+  name: 'Couple Color pricing',
+  url: new URL('/pricing', SITE.site).toString(),
+  itemListElement: [
+    {
+      '@type': 'Offer',
+      name: 'The "Own It" Package',
+      price: '1499',
+      priceCurrency: 'USD',
+      description: 'One-time website package for established businesses that want full ownership.',
+      url: new URL('/contact?plan=own-it', SITE.site).toString(),
+    },
+    {
+      '@type': 'Offer',
+      name: 'The "Hands-Off" Care & Growth Plan',
+      price: '99',
+      priceCurrency: 'USD',
+      description: '$299 setup + $99/mo. 12-month minimum, then month-to-month.',
+      url: new URL('/contact?plan=hands-off', SITE.site).toString(),
+    },
+    {
+      '@type': 'Offer',
+      name: 'The "Local Presence" Plan',
+      price: '149',
+      priceCurrency: 'USD',
+      description: '$299 setup + $149/mo. 12-month minimum, then month-to-month.',
+      url: new URL('/contact?plan=local-presence', SITE.site).toString(),
+    },
+  ],
+};
 ---
 
 <Layout metadata={metadata}>
+  <StructuredData slot="head" schema={offerSchema} />
+
   <HeroText
     tagline="Pricing"
-    title="Clear pricing for a website you own"
-    subtitle="Pay for your website build in two halves: 50% to start and 50% at launch. Ongoing care is optional, with no minimum term."
+    title="Clear pricing for a website that stays looked after"
+    subtitle="Own your site outright, or choose a monthly plan and let me handle the updates. Pick the option that fits how you want to work."
   />
 
   <nav aria-label="Pricing sections" class="mx-auto flex max-w-6xl flex-wrap justify-center gap-3 px-4 pb-10 text-sm">
-    <a class="rounded-full border border-[#D9D3C8] px-4 py-2 hover:bg-[#F6F1E9]" href="#builds">Website builds</a>
-    <a class="rounded-full border border-[#D9D3C8] px-4 py-2 hover:bg-[#F6F1E9]" href="#founding">Founding client offer</a>
-    <a class="rounded-full border border-[#D9D3C8] px-4 py-2 hover:bg-[#F6F1E9]" href="#care-plans">Monthly care</a>
-    <a class="rounded-full border border-[#D9D3C8] px-4 py-2 hover:bg-[#F6F1E9]" href="#add-ons">Add-ons</a>
+    <a class="rounded-full border border-[#D9D3C8] px-4 py-2 hover:bg-[#F6F1E9]" href="#plans">Pricing tiers</a>
+    <a class="rounded-full border border-[#D9D3C8] px-4 py-2 hover:bg-[#F6F1E9]" href="#fine-print">Fine print</a>
     <a class="rounded-full border border-[#D9D3C8] px-4 py-2 hover:bg-[#F6F1E9]" href="#pricing-faq">FAQ</a>
   </nav>
 
-  <section id="builds" class="mx-auto max-w-6xl scroll-mt-24 px-4 pb-16 sm:px-6 md:pb-20">
+  <section id="plans" class="mx-auto max-w-6xl scroll-mt-24 px-4 pb-10 sm:px-6 md:pb-12">
     <div class="mx-auto mb-10 max-w-2xl text-center">
-      <h2 class="text-3xl font-bold tracking-tight text-heading md:text-4xl">Website builds</h2>
-      <p class="mt-3 text-lg text-muted">One-time prices. 50% deposit to start, 50% at launch.</p>
+      <h2 class="text-3xl font-bold tracking-tight text-heading md:text-4xl">Pricing tiers</h2>
+      <p class="mt-3 text-lg text-muted">Three ways to get a fast, locally ranking website.</p>
     </div>
-    <div class="grid gap-6 md:grid-cols-3">
+    <div class="grid gap-6 md:grid-cols-3 md:items-stretch">
       {
-        builds.map((p) => (
+        plans.map((plan) => (
           <article
             class:list={[
               'relative flex flex-col rounded-2xl bg-white p-6 sm:p-8',
-              p.highlight ? 'border-2 border-[#5F7F6E] shadow-lg' : 'border border-[#E6DFD4] shadow-sm',
+              plan.highlight
+                ? 'border-2 border-[#5F7F6E] shadow-lg md:-mt-2 md:mb-0'
+                : 'border border-[#E6DFD4] shadow-sm',
             ]}
           >
-            <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-2xl font-semibold text-heading">{p.name}</h3>
-              {p.highlight && (
-                <span class="rounded-full bg-[#476455] px-3 py-1 text-xs font-semibold text-white">Most popular</span>
+            <div class="mb-3 flex flex-wrap items-start justify-between gap-2">
+              <h3 class="text-xl font-semibold leading-snug text-heading sm:text-2xl">{plan.name}</h3>
+              {plan.badge && (
+                <span class="rounded-full bg-[#476455] px-3 py-1 text-xs font-semibold text-white">{plan.badge}</span>
               )}
             </div>
-            <p class="min-h-[3rem] text-sm leading-6 text-muted">{p.description}</p>
-            <p class="mt-6 text-5xl font-bold tracking-tight text-heading">{p.price}</p>
-            <p class="mt-2 text-sm text-muted">One-time payment</p>
-            <p class="mt-4 rounded-lg bg-[#F6F1E9] px-3 py-2 text-sm text-heading">
-              <a class="underline decoration-[#B9827F] underline-offset-4" href="#founding">
-                Founding clients: <strong>{p.founding}</strong>
-              </a>
-            </p>
-            <ul class="my-7 flex-1 space-y-3">
-              {p.items.map((item) => (
-                <li class="flex gap-3"><span class="check" aria-hidden="true">✓</span><span>{item}</span></li>
+            <p class="mt-2 text-3xl font-bold tracking-tight text-heading sm:text-4xl">{plan.price}</p>
+            {plan.priceNote && <p class="mt-1 text-sm text-muted">{plan.priceNote}</p>}
+            <dl class="my-6 flex-1 space-y-4">
+              {plan.details.map((detail) => (
+                <div>
+                  <dt class="text-sm font-semibold text-heading">{detail.label}</dt>
+                  <dd class="mt-1 text-sm leading-6 text-default">{detail.text}</dd>
+                </div>
               ))}
-              <li class="flex gap-3"><span class="check" aria-hidden="true">✓</span><span>Everything in every build</span></li>
-            </ul>
+            </dl>
             <a
-              href="/contact"
+              href={`/contact?plan=${plan.slug}`}
               class:list={[
                 'rounded-full px-5 py-3 text-center font-medium transition',
-                p.highlight
+                plan.highlight
                   ? 'bg-[#476455] text-white hover:bg-[#3b5447]'
                   : 'border border-[#5F7F6E] text-[#476455] hover:bg-[#F6F1E9]',
               ]}
             >
-              {p.button}
+              Get Started
             </a>
-            {stripeLinks[p.key] && (
-              <a
-                href={stripeLinks[p.key]}
-                class="mt-3 rounded-full border border-[#5F7F6E] px-5 py-3 text-center font-medium text-[#476455] transition hover:bg-[#F6F1E9]"
-              >
-                Pay 50% deposit ({p.deposit})
-              </a>
-            )}
           </article>
         ))
       }
     </div>
-    <div class="mx-auto mt-6 max-w-2xl text-center text-sm leading-6 text-muted">
-      <p>
-        Start with a free homepage mockup. The 50% deposit is only paid after you approve the mockup and decide to move
-        forward.
-      </p>
-      <p class="mt-2">
-        Founding clients: use code <strong class="text-heading">FOUNDING30</strong> at checkout for 30% off (first 5
-        clients).
-      </p>
-      <p class="mt-2">Payments are processed securely by Stripe.</p>
-    </div>
-    <div class="mt-8 rounded-2xl bg-[#F6F1E9] p-6 sm:p-8">
-      <h3 class="mb-5 text-center text-xl font-semibold text-heading">Every build includes</h3>
-      <ul class="flex flex-wrap justify-center gap-x-8 gap-y-3">
-        {included.map((item) => (
-          <li class="flex items-center gap-2"><span class="check" aria-hidden="true">✓</span><span>{item}</span></li>
-        ))}
+  </section>
+
+  <section id="fine-print" class="mx-auto max-w-6xl scroll-mt-24 px-4 pb-16 sm:px-6 md:pb-20">
+    <div class="rounded-2xl bg-[#F6F1E9] p-6 sm:p-8">
+      <h2 class="text-xl font-semibold text-heading">Fine print</h2>
+      <ul class="mt-4 space-y-4 text-sm leading-6 text-default sm:text-base">
+        <li>
+          <strong class="text-heading">What counts as an edit?</strong> One request covers text tweaks, photo swaps, pricing/hours
+          updates, or seasonal promos (up to 30 minutes of work). Unused monthly edits do not roll over.
+        </li>
+        <li>
+          <strong class="text-heading">Out-of-scope work:</strong> New pages, major layout redesigns, or custom features are
+          quoted separately (starting at $150–$300+).
+        </li>
       </ul>
     </div>
-  </section>
-
-  <section id="founding" class="mx-auto max-w-6xl scroll-mt-24 px-4 pb-16 sm:px-6 md:pb-20">
-    <div class="grid items-center gap-8 rounded-2xl border border-[#DCC5BE] bg-[#F8EEEA] p-6 sm:p-10 md:grid-cols-5">
-      <div class="md:col-span-3">
-        <p class="mb-2 text-sm font-bold uppercase tracking-wide text-[#8A5654]">Limited to the first 5 clients</p>
-        <h2 class="text-3xl font-bold tracking-tight text-heading md:text-4xl">Founding client offer: 30% off any build</h2>
-        <p class="mt-4 text-lg leading-relaxed">
-          My first 5 clients get 30% off the price of any website build. In exchange, you’ll provide a testimonial,
-          give me permission to feature your site as a case study, and leave a Google review.
-        </p>
-        <a href="/contact" class="mt-6 inline-block rounded-full bg-[#476455] px-6 py-3 font-medium text-white hover:bg-[#3b5447]">
-          Get a free homepage mockup
-        </a>
-      </div>
-      <dl class="space-y-3 rounded-xl bg-white/80 p-6 md:col-span-2">
-        {
-          builds.map((p) => (
-            <div class="flex items-center justify-between gap-3 border-b border-[#E6DFD4] pb-3 last:border-0 last:pb-0">
-              <dt class="font-medium text-heading">{p.name}</dt>
-              <dd class="flex items-baseline gap-3">
-                <span class="sr-only">Regular price</span><del class="text-sm text-muted">{p.price}</del>
-                <span class="sr-only">Founding client price</span><span class="text-2xl font-bold text-heading">{p.founding}</span>
-              </dd>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
-  </section>
-
-  <section id="care-plans" class="scroll-mt-20 bg-[#F6F1E9]">
-    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
-      <div class="mx-auto mb-10 max-w-2xl text-center">
-        <h2 class="text-3xl font-bold tracking-tight text-heading md:text-4xl">Monthly care plans</h2>
-        <p class="mt-3 text-lg text-muted">Optional, monthly, and with no minimum term.</p>
-      </div>
-      <div class="grid gap-6 md:grid-cols-3">
-        {
-          care.map((p) => (
-            <article
-              class:list={[
-                'flex flex-col rounded-2xl bg-white p-6 sm:p-8',
-                p.highlight ? 'border-2 border-[#B9827F] shadow-lg' : 'border border-[#E6DFD4] shadow-sm',
-              ]}
-            >
-              <div class="mb-4 flex min-h-16 flex-col items-start gap-2">
-                <h3 class="text-2xl font-semibold text-heading">{p.name}</h3>
-                {p.badge && <span class="rounded-full bg-[#F8EEEA] px-3 py-1 text-xs font-semibold text-[#80504E]">{p.badge}</span>}
-              </div>
-              <p class="flex items-baseline gap-1">
-                <span class="text-5xl font-bold tracking-tight text-heading">{p.price}</span>
-                <span class="text-muted">/mo</span>
-              </p>
-              <p class="mt-4 text-sm leading-6 text-muted">{p.description}</p>
-              <ul class="my-7 flex-1 space-y-3">
-                {p.items.map((item) => (
-                  <li class="flex gap-3 leading-6"><span class="check" aria-hidden="true">✓</span><span>{item}</span></li>
-                ))}
-              </ul>
-              {stripeLinks[p.key] ? (
-                <a
-                  href={stripeLinks[p.key]}
-                  class:list={[
-                    'rounded-full px-5 py-3 text-center font-medium transition',
-                    p.highlight
-                      ? 'bg-[#476455] text-white hover:bg-[#3b5447]'
-                      : 'border border-[#5F7F6E] text-[#476455] hover:bg-[#F6F1E9]',
-                  ]}
-                >
-                  Start plan
-                </a>
-              ) : (
-                <a
-                  href="/contact"
-                  class:list={[
-                    'rounded-full px-5 py-3 text-center font-medium transition',
-                    p.highlight
-                      ? 'bg-[#476455] text-white hover:bg-[#3b5447]'
-                      : 'border border-[#5F7F6E] text-[#476455] hover:bg-[#F6F1E9]',
-                  ]}
-                >
-                  Ask about {p.name}
-                </a>
-              )}
-            </article>
-          ))
-        }
-      </div>
-      <p class="mt-8 text-center text-lg">
-        Prefer to skip a monthly plan? Edits without a care plan are <strong>$75/hour</strong>.
-      </p>
-      <p class="mt-2 text-center text-sm text-muted">Payments are processed securely by Stripe.</p>
-    </div>
-  </section>
-
-  <section id="add-ons" class="mx-auto max-w-4xl scroll-mt-24 px-4 py-16 sm:px-6 md:py-20">
-    <div class="mb-10 text-center">
-      <h2 class="text-3xl font-bold tracking-tight text-heading md:text-4xl">Add-ons</h2>
-      <p class="mt-3 text-lg text-muted">Add just what you need to your website.</p>
-    </div>
-    <dl class="overflow-hidden rounded-2xl border border-[#E6DFD4] bg-white">
-      {
-        addons.map(([name, price]) => (
-          <div class="flex items-center justify-between gap-4 border-b border-[#E6DFD4] px-5 py-4 last:border-0 sm:px-8">
-            <dt>{name}</dt>
-            <dd class="text-right font-semibold text-heading">{price}</dd>
-          </div>
-        ))
-      }
-    </dl>
   </section>
 
   <FAQs
@@ -323,28 +208,29 @@ const addons = [
     columns={1}
     items={[
       {
-        title: 'How do deposits and payments work?',
+        title: 'Which plan should I choose?',
         description:
-          'Website builds are split into two payments. You pay a 50% deposit once you approve the design direction and are ready to start, and the remaining 50% when your site launches.',
-      },
-      {
-        title: 'What if I don’t love the mockup?',
-        description:
-          'The homepage mockup is free. You don’t owe a deposit unless you approve the design direction and decide to move forward. If it isn’t right for you, you can walk away without paying anything.',
-      },
-      {
-        title: 'Do I have to sign up for a care plan?',
-        description:
-          'No. Monthly care plans are optional and have no minimum term. Every build includes setting up fast hosting and SSL before launch. Without a care plan, edits are $75/hour.',
+          'The "Own It" Package is for established businesses that rarely change their services and want full ownership. The "Hands-Off" Care & Growth Plan is for busy owners who want a fresh, locally ranking site without lifting a finger. The "Local Presence" Plan is for businesses that want their website and social presence working together consistently.',
       },
       {
         title: 'Do I own my website?',
-        description: 'Yes. Once you’ve paid for your website in full, you own it, whether or not you choose a care plan.',
+        description:
+          'With The "Own It" Package, you own the site after the one-time $1,499 payment. On a monthly plan, you can buy the site outright anytime for $1,499 minus 25% of monthly payments already made ($500 minimum).',
       },
       {
-        title: 'What does Care + Social cover?',
+        title: 'How long is a monthly plan?',
         description:
-          'For $149/mo, Care + Social includes everything in Care Plus: hosting, SSL, backups, uptime monitoring, up to 1 hour of edits, and one article or page update per month. It also adds routine social media updates: up to 8 posts a month across 2 platforms, such as Facebook and Instagram, using your photos and news. I share new articles and site updates automatically and keep the social links and feeds on your website current.',
+          'The "Hands-Off" Care & Growth Plan and The "Local Presence" Plan both have a 12-month minimum, then continue month-to-month.',
+      },
+      {
+        title: 'What counts as an edit?',
+        description:
+          'One request covers text tweaks, photo swaps, pricing/hours updates, or seasonal promos (up to 30 minutes of work). Unused monthly edits do not roll over.',
+      },
+      {
+        title: 'What if I need more than an edit?',
+        description:
+          'New pages, major layout redesigns, or custom features are quoted separately (starting at $150–$300+).',
       },
     ]}
   />
@@ -357,11 +243,3 @@ const addons = [
     <Fragment slot="subtitle">Tell me about your business and I’ll recommend the right option.</Fragment>
   </CallToAction>
 </Layout>
-
-<style>
-  .check {
-    flex-shrink: 0;
-    color: #476455;
-    font-weight: 700;
-  }
-</style>
