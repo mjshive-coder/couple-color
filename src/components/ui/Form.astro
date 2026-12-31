@@ -2,7 +2,17 @@
 import type { Form as Props } from '~/types';
 import Button from '~/components/ui/Button.astro';
 
-const { inputs, textarea, disclaimer, button = 'Contact us', description = '', action, method, hiddenFields = {}, honeypot = false } = Astro.props;
+const {
+  inputs,
+  textarea,
+  disclaimer,
+  button = 'Contact us',
+  description = '',
+  action,
+  method,
+  hiddenFields = {},
+  honeypot = false,
+} = Astro.props;
 ---
 
 <form name="contact" action={action} method={method}>
@@ -18,7 +28,7 @@ const { inputs, textarea, disclaimer, button = 'Contact us', description = '', a
   {
     inputs &&
       inputs.map(
-        ({ type = 'text', name, label = '', autocomplete = 'on', placeholder = '', required = false }) =>
+        ({ type = 'text', name, label = '', autocomplete = 'on', placeholder = '', required = false, options = [] }) =>
           name && (
             <div class="mb-6">
               {label && (
@@ -26,15 +36,28 @@ const { inputs, textarea, disclaimer, button = 'Contact us', description = '', a
                   {label}
                 </label>
               )}
-              <input
-                type={type}
-                name={name}
-                id={name}
-                autocomplete={autocomplete}
-                placeholder={placeholder}
-                required={required}
-                class="py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900"
-              />
+              {type === 'select' ? (
+                <select
+                  name={name}
+                  id={name}
+                  required={required}
+                  class="py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900"
+                >
+                  {options.map(({ value, label: optionLabel }) => (
+                    <option value={value}>{optionLabel}</option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  type={type}
+                  name={name}
+                  id={name}
+                  autocomplete={autocomplete}
+                  placeholder={placeholder}
+                  required={required}
+                  class="py-3 px-4 block w-full text-md rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-900"
+                />
+              )}
             </div>
           )
       )
