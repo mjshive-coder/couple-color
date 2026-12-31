@@ -1,0 +1,113 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Content from '~/components/widgets/Content.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'Services',
+  description:
+    'Website design, redesign, deployment, hosting, and ongoing updates from Couple Color. Beautiful, fast websites with someone always there to maintain them.',
+};
+---
+
+<Layout metadata={metadata}>
+  <Fragment slot="announcement"></Fragment>
+
+  <HeroText
+    tagline="Services"
+    title="Design, deploy, and maintain"
+    subtitle="I build beautiful, fast websites for small businesses, and I stay on to look after them. Here’s what that includes."
+  />
+
+  <Features2
+    columns={3}
+    items={[
+      {
+        title: 'Custom website design',
+        description:
+          'A clean, modern, mobile-first design shaped around your business. Starter is $1,200 for up to 5 pages, Business is $1,999 for up to 10 pages, and Growth is $3,400 for up to 15 pages.',
+        icon: 'tabler:palette',
+      },
+      {
+        title: 'Website redesign',
+        description:
+          'Already have a site that feels dated, loads slowly, or is hard to use on a phone? I’ll rebuild it with a fresh design and keep the content worth keeping.',
+        icon: 'tabler:refresh',
+      },
+      {
+        title: 'Deployment and domain setup',
+        description:
+          'I launch your site on fast, modern hosting and connect your domain, checking every page and link before it goes live.',
+        icon: 'tabler:rocket',
+      },
+      {
+        title: 'Hosting and SSL security',
+        description:
+          'Every build includes fast hosting setup and SSL. Optional monthly care plans keep your hosting, SSL, backups, and uptime monitoring looked after.',
+        icon: 'tabler:lock',
+      },
+      {
+        title: 'Ongoing updates and maintenance',
+        description:
+          'Care is $39/mo with up to 30 minutes of edits. Care Plus is $59/mo with up to 1 hour of edits and one article or page update per month. No minimum term; edits without a plan are $75/hour.',
+        icon: 'tabler:heart-handshake',
+      },
+      {
+        title: 'SEO and local search',
+        description:
+          'Basic on-page SEO is included in every build. Add a local SEO setup for $250 or Google Business Profile setup for $150 to help nearby customers find you.',
+        icon: 'tabler:map-pin',
+      },
+      {
+        title: 'Contact forms and calls to action',
+        description:
+          'Tap-to-call buttons, contact forms, and quote requests placed where visitors expect them, so it’s easy to get in touch.',
+        icon: 'tabler:click',
+      },
+      {
+        title: 'Content help',
+        description:
+          'Not sure what to say on your site? I can help organize and polish your wording so it’s clear and welcoming.',
+        icon: 'tabler:writing',
+      },
+      {
+        title: 'Social media updates',
+        description:
+          'Care + Social ($149/mo) includes everything in Care Plus, plus up to 8 posts a month across 2 platforms, such as Facebook and Instagram, using your photos and news. I share new articles and site updates automatically and keep your site’s social links and feeds current.',
+        icon: 'tabler:share',
+      },
+      {
+        title: 'Free website mockup',
+        description:
+          'Before you commit, I’ll put together a free homepage mockup. You don’t owe a deposit until you approve the design direction.',
+        icon: 'tabler:sparkles',
+      },
+    ]}
+  />
+
+  <Content
+    isReversed
+    tagline="The difference"
+    title="Built to be cared for, not handed off"
+    content="A website is never really finished. The businesses that look best online are the ones whose sites are kept current.<br /><br />That’s why maintenance isn’t an afterthought at Couple Color. You own your website once it’s paid in full, and you can choose optional monthly care from the same person who designed and launched it. No minimum term."
+    items={[
+      { title: 'Design and maintenance from one person', icon: 'tabler:user-check' },
+      { title: 'No website software to learn', icon: 'tabler:mood-smile' },
+      { title: 'A site that stays accurate and secure', icon: 'tabler:shield-check' },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#F6F1E9] dark:bg-transparent"></div>
+    </Fragment>
+  </Content>
+
+  <CallToAction
+    layout="banner"
+    actions={[{ variant: 'secondary', text: 'Get a free website mockup', href: '/contact' }]}
+  >
+    <Fragment slot="title">Want to see what your new site could look like?</Fragment>
+    <Fragment slot="subtitle">Tell me about your business, and I’ll put together a free mockup.</Fragment>
+  </CallToAction>
+</Layout>

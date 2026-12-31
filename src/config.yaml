@@ -1,0 +1,70 @@
+site:
+  name: Couple Color
+  site: 'https://couplecolor.com'
+  base: '/'
+  trailingSlash: false
+
+  googleSiteVerificationId: null
+
+# Default SEO metadata
+metadata:
+  title:
+    default: Couple Color — Websites designed, deployed, and cared for
+    template: '%s — Couple Color'
+  description: 'Couple Color designs, deploys, and maintains beautiful, fast websites. A great price, and the peace of mind of knowing someone is always there to keep your site updated.'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: Couple Color
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 630
+    type: website
+  twitter:
+    cardType: summary_large_image
+
+i18n:
+  language: en
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: true
+    postsPerPage: 8
+
+    post:
+      isEnabled: true
+      permalink: '/%slug%' # Variables: %slug%, %year%, %month%, %day%, %hour%, %minute%, %second%, %category%
+      robots:
+        index: true
+
+    list:
+      isEnabled: true
+      pathname: 'articles' # Articles main path (/articles)
+      robots:
+        index: true
+
+    category:
+      isEnabled: true
+      pathname: 'category'
+      robots:
+        index: true
+
+    tag:
+      isEnabled: true
+      pathname: 'tag'
+      robots:
+        index: false
+
+    isRelatedPostsEnabled: true
+    relatedPostsCount: 3
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null # or "G-XXXXXXXXXX"
+
+ui:
+  theme: 'light:only' # Calm, light design only

@@ -1,0 +1,49 @@
+---
+// Couple Color palette — calm, "couple-colour" pairing of muted sage and dusty rose on warm sand.
+//   Sage (primary)        #5F7F6E
+//   Deep sage (secondary) #476455
+//   Dusty rose (accent)   #B9827F
+//   Warm sand (surface)   #F6F1E9
+//   Page background       #FBFAF7
+//   Ink (headings)        #2B3530
+// Font family is provided by Astro's native Fonts API (see `fonts` in
+// astro.config.ts and <Font /> in Layout.astro), exposed as `--font-inter`.
+---
+
+<style is:inline>
+  :root {
+    --aw-font-sans: var(--font-inter);
+    --aw-font-serif: var(--font-inter);
+    --aw-font-heading: var(--font-inter);
+
+    --aw-color-primary: rgb(95 127 110);
+    --aw-color-secondary: rgb(71 100 85);
+    --aw-color-accent: rgb(185 130 127);
+
+    --aw-color-text-heading: rgb(43 53 48);
+    --aw-color-text-default: rgb(58 68 62);
+    --aw-color-text-muted: rgb(58 68 62 / 70%);
+    --aw-color-bg-page: rgb(251 250 247);
+
+    --aw-color-bg-page-dark: rgb(32 40 36);
+
+    ::selection {
+      background-color: #ead9d3;
+    }
+  }
+
+  .dark {
+    --aw-font-sans: var(--font-inter);
+    --aw-font-serif: var(--font-inter);
+    --aw-font-heading: var(--font-inter);
+
+    --aw-color-primary: rgb(143 176 158);
+    --aw-color-secondary: rgb(120 155 136);
+    --aw-color-accent: rgb(214 164 160);
+
+    --aw-color-text-heading: rgb(244 241 235);
+    --aw-color-text-default: rgb(226 224 218);
+    --aw-color-text-muted: rgb(226 224 218 / 66%);
+    --aw-color-bg-page: rgb(32 40 36);
+  }
+</style>

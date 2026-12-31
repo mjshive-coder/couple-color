@@ -1,0 +1,295 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+import Hero from '~/components/widgets/Hero.astro';
+import Features from '~/components/widgets/Features.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import Content from '~/components/widgets/Content.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { SITE, I18N } from 'astrowind:config';
+import favIconSvg from '~/assets/favicons/favicon.svg';
+
+const metadata = {
+  title: 'Couple Color — Websites designed, deployed, and cared for',
+  ignoreTitleTemplate: true,
+};
+
+const organizationId = SITE?.site + '/#organization';
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': SITE?.site + '/#website',
+    name: SITE?.name,
+    url: SITE?.site,
+    inLanguage: I18N?.language,
+    publisher: { '@id': organizationId },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': organizationId,
+    name: SITE?.name,
+    url: SITE?.site,
+    logo: new URL(favIconSvg.src, SITE?.site).toString(),
+    description:
+      'Couple Color designs, deploys, and maintains beautiful, fast websites, with ongoing care and updates.',
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={structuredData} />
+  <Fragment slot="announcement"></Fragment>
+
+  <!-- Hero -->
+  <Hero
+    tagline="Design · Deploy · Maintain"
+    actions={[
+      { variant: 'primary', text: 'Get a free mockup', href: '/contact', icon: 'tabler:sparkles' },
+      { text: 'How it works', href: '#how-it-works' },
+    ]}
+    image={{
+      src: '~/assets/images/hero-couple-color.png',
+      alt: 'Illustration of a calm, modern website shown on a laptop and a phone',
+      aspect: 'auto',
+    }}
+  >
+    <Fragment slot="title">
+      A beautiful website, <span class="text-primary">and someone who’s always there</span> to keep it that way.
+    </Fragment>
+
+    <Fragment slot="subtitle">
+      I’m Couple Color. I design, deploy, and maintain fast, modern websites at a great price, so you never have to
+      wonder who to call when something needs to change.
+      <span class="block mt-3 text-base italic text-muted">
+        Named for “skies of couple-colour” — two colors in harmony, like good design and ongoing care.
+      </span>
+    </Fragment>
+  </Hero>
+
+  <!-- What I do -->
+  <Features
+    id="what-i-do"
+    tagline="What I do"
+    title="Design, deploy, and maintain"
+    subtitle="One person handles your website from the first sketch to every update after launch."
+    columns={3}
+    items={[
+      {
+        title: 'Design',
+        description:
+          'A clean, custom design built around your business, your customers, and what you want them to do next. It looks right on phones, tablets, and desktops.',
+        icon: 'tabler:palette',
+      },
+      {
+        title: 'Deploy',
+        description:
+          'I launch your site on fast, modern hosting with SSL security included, connect your domain, and make sure everything works before it goes live.',
+        icon: 'tabler:rocket',
+      },
+      {
+        title: 'Maintain',
+        description:
+          'After launch, add an optional care plan or request edits as needed. Send me changes, new photos, updated hours, or a new page, and I take care of it.',
+        icon: 'tabler:heart-handshake',
+      },
+    ]}
+  />
+
+  <!-- Why Couple Color -->
+  <Features2
+    id="why"
+    tagline="Why Couple Color"
+    title="A great price, and real peace of mind"
+    subtitle="Most websites get built once and then slowly go out of date. Mine come with someone who keeps looking after them."
+    columns={2}
+    items={[
+      {
+        title: 'A great price',
+        description:
+          'Clear pricing, with custom websites starting at $1,200. See a free homepage mockup before paying a deposit, then pay half to start and half at launch.',
+        icon: 'tabler:tag',
+      },
+      {
+        title: 'Always there for updates',
+        description:
+          'Need to change a photo, add a service, or fix a typo? You ask, I update. No logins to learn and no waiting on a ticket queue.',
+        icon: 'tabler:refresh',
+      },
+      {
+        title: 'Security and peace of mind',
+        description:
+          'With an optional care plan, hosting, SSL, backups, and monitoring are handled for you, so your site stays secure and online without you having to think about it.',
+        icon: 'tabler:shield-check',
+      },
+      {
+        title: 'Fast and modern sites',
+        description:
+          'Lightweight, mobile-first websites that load quickly and are easy for customers, and search engines, to use.',
+        icon: 'tabler:bolt',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#F6F1E9] dark:bg-transparent"></div>
+    </Fragment>
+  </Features2>
+
+  <!-- How it works -->
+  <Steps
+    id="how-it-works"
+    tagline="How it works"
+    title="From first conversation to ongoing care"
+    items={[
+      {
+        title: 'Step 1: <span class="font-medium">Tell me about your business</span>',
+        description:
+          'We talk about what you do, who your customers are, and what your website should help them do. If you have an existing site, I’ll look at that too.',
+        icon: 'tabler:message-circle',
+      },
+      {
+        title: 'Step 2: <span class="font-medium">See a free mockup</span>',
+        description:
+          'I put together a free mockup of your new home page so you can see the direction before you commit to anything.',
+        icon: 'tabler:layout',
+      },
+      {
+        title: 'Step 3: <span class="font-medium">Review and refine</span>',
+        description:
+          'Once you approve the direction, a 50% deposit starts the build. You share your feedback, photos, and details, and I build out the rest of the pages.',
+        icon: 'tabler:adjustments',
+      },
+      {
+        title: 'Step 4: <span class="font-medium">Launch, then I keep caring for it</span>',
+        description:
+          'I deploy the site and connect your domain, and you pay the remaining 50% at launch. You can then choose an optional monthly care plan with no minimum term.',
+        icon: 'tabler:circle-check',
+      },
+    ]}
+    image={{
+      src: '~/assets/images/hero-couple-color.png',
+      alt: 'Illustration of a website layout',
+    }}
+  />
+
+  <!-- Services -->
+  <Features
+    id="services"
+    tagline="Services"
+    title="Everything your website needs, in one place"
+    columns={3}
+    items={[
+      {
+        title: 'Custom website design',
+        description: 'A site designed for your business, not a cookie-cutter template with your logo dropped in.',
+        icon: 'tabler:brush',
+        callToAction: { text: 'Learn more', href: '/services' },
+      },
+      {
+        title: 'Website redesign',
+        description: 'If your current site is dated, slow, or hard to use on a phone, I can rebuild it with a fresh, modern look.',
+        icon: 'tabler:refresh-dot',
+        callToAction: { text: 'Learn more', href: '/services' },
+      },
+      {
+        title: 'Hosting, SSL, and deployment',
+        description: 'Fast hosting, a secure HTTPS connection, and domain setup, all handled for you.',
+        icon: 'tabler:cloud-upload',
+        callToAction: { text: 'Learn more', href: '/services' },
+      },
+      {
+        title: 'Ongoing updates and care',
+        description: 'Optional care plans from $39/mo for hosting, backups, and content updates, or $75/hour for edits without a plan.',
+        icon: 'tabler:tool',
+        callToAction: { text: 'Learn more', href: '/services' },
+      },
+      {
+        title: 'SEO and local search',
+        description: 'Basic on-page SEO is included in every build. A dedicated local SEO setup is available for $250.',
+        icon: 'tabler:map-pin',
+        callToAction: { text: 'Learn more', href: '/services' },
+      },
+      {
+        title: 'Contact forms and calls to action',
+        description: 'Clear ways for visitors to call, email, or request a quote, placed where people actually look.',
+        icon: 'tabler:click',
+        callToAction: { text: 'Learn more', href: '/services' },
+      },
+    ]}
+  />
+
+  <!-- Ongoing care -->
+  <Content
+    id="care"
+    tagline="Ongoing care"
+    title="Your website shouldn’t be a one-time project"
+    content="Businesses change. Hours shift, services get added, photos get old, and the web keeps moving. When a site is built and handed off, those small updates tend to pile up until the site no longer reflects the business.<br /><br />With Couple Color, optional monthly care plans start at $39/mo, with no minimum term. You have one person who knows your site and keeps it accurate, secure, and looking its best. Care + Social, at $149/mo, adds routine social media updates."
+    items={[
+      { title: 'Care: $39/mo, with up to 30 minutes of edits', icon: 'tabler:user-check' },
+      { title: 'Care Plus: $59/mo, with up to 1 hour of edits and an article or page update', icon: 'tabler:pencil' },
+      { title: 'Care + Social: $149/mo, with up to 8 social posts a month', icon: 'tabler:share' },
+    ]}
+    callToAction={{ text: 'See pricing', href: '/pricing', variant: 'secondary' }}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[#F6F1E9] dark:bg-transparent"></div>
+    </Fragment>
+  </Content>
+
+  <!-- FAQ -->
+  <FAQs
+    id="faq"
+    tagline="FAQ"
+    title="Common questions"
+    columns={1}
+    schema
+    items={[
+      {
+        title: 'What does “ongoing care” include?',
+        description:
+          'Care is $39/mo and includes hosting, SSL, backups, uptime monitoring, and up to 30 minutes of edits per month. Care Plus is $59/mo and adds up to 1 hour of edits and one article or page update per month. Care + Social is $149/mo and adds routine social media updates. All care plans are optional with no minimum term; without a plan, edits are $75/hour.',
+      },
+      {
+        title: 'How much does it cost?',
+        description:
+          'Starter is $1,200 (up to 5 pages), Business is $1,999 (up to 10 pages), and Growth is $3,400 (up to 15 pages). You pay 50% to start and 50% at launch. My first 5 clients get 30% off any build. See the <a class="text-primary underline" href="/pricing">Pricing page</a> for details.',
+      },
+      {
+        title: 'Do I need to know how to edit a website?',
+        description: 'No. Just tell me what you want changed, and I’ll make the update for you.',
+      },
+      {
+        title: 'Can you redesign my existing website?',
+        description:
+          'Yes. I can rebuild an outdated site with a modern, mobile-friendly design and carry over the content you want to keep.',
+      },
+      {
+        title: 'Will my website work well on phones?',
+        description: 'Yes. Every site is designed mobile-first, so it looks and works well on phones, tablets, and desktops.',
+      },
+      {
+        title: 'What is the free website mockup?',
+        description:
+          'It’s a free preview of how your new home page could look, so you can see the design direction before deciding. You don’t owe a deposit until you approve the design direction.',
+      },
+    ]}
+  />
+
+  <!-- Call to action -->
+  <CallToAction
+    layout="banner"
+    actions={[
+      { variant: 'secondary', text: 'Get a free website mockup', href: '/contact' },
+      { variant: 'primary', text: 'Contact me', href: '/contact', icon: 'tabler:mail' },
+    ]}
+  >
+    <Fragment slot="title">Let’s make your website something you’re proud of</Fragment>
+    <Fragment slot="subtitle">
+      Tell me about your business and I’ll put together a free mockup. No pressure, and no obligation.
+    </Fragment>
+  </CallToAction>
+</Layout>

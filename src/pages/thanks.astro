@@ -1,0 +1,22 @@
+---
+import LogoMark from '~/components/LogoMark.astro';
+import Layout from '~/layouts/PageLayout.astro';
+import Button from '~/components/ui/Button.astro';
+
+const metadata = {
+  title: 'Thank you',
+  description: 'Thank you for contacting Couple Color.',
+  robots: { index: false, follow: true },
+};
+---
+
+<Layout metadata={metadata}>
+  <section class="mx-auto max-w-3xl px-4 sm:px-6 py-16 md:py-28">
+    <div class="rounded-2xl bg-[#F6F1E9] px-6 py-14 md:px-12 text-center">
+      <LogoMark size={64} class="mx-auto mb-8" />
+      <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-heading mb-4">Thank you for reaching out</h1>
+      <p class="text-lg md:text-xl text-default mb-8">Thanks, I'll get back to you within one business day.</p>
+      <Button variant="primary" href="/">Back to Home</Button>
+    </div>
+  </section>
+</Layout>

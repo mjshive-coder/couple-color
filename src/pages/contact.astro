@@ -1,0 +1,78 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import ContactUs from '~/components/widgets/Contact.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import { SITE } from 'astrowind:config';
+import { CONTACT_EMAIL } from '~/contact-email';
+// CONTACT FORM EMAIL: set in src/contact-email.ts, shared with all displayed contact emails.
+const FORM_EMAIL = CONTACT_EMAIL;
+
+const metadata = {
+  title: 'Contact',
+  description: 'Contact Couple Color to request a free website mockup or ask about website design and ongoing care.',
+};
+---
+
+<Layout metadata={metadata}>
+  <Fragment slot="announcement"></Fragment>
+
+  <HeroText
+    tagline="Contact"
+    title="Let’s talk about your website"
+    subtitle="Tell me a little about your business and what you’d like your website to do. I’ll get back to you and, if you’d like, put together a free mockup."
+  />
+
+  {/* Contact form sends inquiries through FormSubmit (https://formsubmit.co). */}
+  <ContactUs
+    id="form"
+    title="Send a message"
+    subtitle="Share a few details and I’ll be in touch."
+    action={'https://formsubmit.co/' + FORM_EMAIL}
+    method="POST"
+    hiddenFields={{
+      _subject: 'New inquiry from couplecolor.com',
+      _template: 'table',
+      _captcha: 'true',
+      _next: new URL('/thanks', SITE.site).toString(),
+    }}
+    honeypot
+    inputs={[
+      { type: 'text', name: 'name', label: 'Your name', autocomplete: 'name', required: true },
+      { type: 'text', name: 'business_name', label: 'Business name', autocomplete: 'organization' },
+      { type: 'email', name: 'email', label: 'Email', autocomplete: 'email', required: true },
+      { type: 'tel', name: 'phone', label: 'Phone (optional)', autocomplete: 'tel' },
+      { type: 'text', name: 'current_website', label: 'Current website (optional)', autocomplete: 'url' },
+    ]}
+    textarea={{
+      name: 'message',
+      label: 'How can I help?',
+      placeholder: 'Tell me about your business and what you need from your website.',
+      rows: 5,
+      required: true,
+    }}
+    button="Send message"
+  />
+
+  <Features2
+    title="Other ways to reach me"
+    columns={3}
+    items={[
+      {
+        title: 'Phone',
+        description: '<a class="underline hover:text-primary" href="tel:+14438323272">(443) 832-3272</a>',
+        icon: 'tabler:phone',
+      },
+      {
+        title: 'Email',
+        description: '<a class="break-all underline hover:text-primary" href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>',
+        icon: 'tabler:mail',
+      },
+      {
+        title: 'Service area',
+        description: 'Based in the Greater Baltimore area, working with clients nationwide.',
+        icon: 'tabler:map-pin',
+      },
+    ]}
+  />
+</Layout>

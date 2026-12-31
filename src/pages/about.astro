@@ -1,0 +1,100 @@
+---
+import LogoMark from '~/components/LogoMark.astro';
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'About',
+  description:
+    'Couple Color is a solo web design studio that designs, deploys, and maintains beautiful websites. Learn the story behind the name.',
+};
+---
+
+<Layout metadata={metadata}>
+  <Fragment slot="announcement"></Fragment>
+
+  <HeroText tagline="About" title="Hi, I’m the person behind Couple Color">
+    <Fragment slot="subtitle">
+      I design, deploy, and maintain beautiful websites for small businesses. I work solo, which means you always deal
+      directly with the person who built your site.
+      <span class="mt-3 block">Based in the Greater Baltimore area, working with clients nationwide.</span>
+    </Fragment>
+  </HeroText>
+
+  <section class="mx-auto max-w-3xl px-4 sm:px-6 pb-12 md:pb-16 text-lg leading-relaxed text-default space-y-6">
+    <!-- PLACEHOLDER: add a short personal bio, photo, and background here. -->
+    <p>
+      I started Couple Color because too many small businesses end up with a website that was built once and then left
+      alone. The design might have been fine on launch day, but a year later the hours are wrong, the photos are old, and
+      nobody knows who to call.
+    </p>
+    <p>
+      My approach is different. I design and launch your site, and then I stay. When something needs to change, you reach
+      out to me and it gets done. You get a great price, and the security of knowing someone is always there to keep your
+      website up to date.
+    </p>
+    <p class="text-base italic text-muted border-l-2 border-[#B9827F] pl-4">
+      [Placeholder: a few sentences about you — your background and why you enjoy building websites.]
+    </p>
+  </section>
+
+  <!-- The name -->
+  <section id="the-name" class="relative">
+    <div class="absolute inset-0 bg-[#F6F1E9] dark:bg-transparent" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-3xl px-4 sm:px-6 py-14 md:py-20">
+      <p class="text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase mb-2">The name</p>
+      <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-heading mb-6">Why “Couple Color”?</h2>
+      <LogoMark size={64} class="mb-8" />
+      <blockquote class="text-xl md:text-2xl leading-relaxed text-heading italic mb-6">
+        <p>“Glory be to God for dappled things –</p>
+        <p>For skies of couple-colour as a brinded cow;”</p>
+        <footer class="mt-3 text-base not-italic text-muted">— Gerard Manley Hopkins, “Pied Beauty”</footer>
+      </blockquote>
+      <div class="text-lg leading-relaxed text-default space-y-4">
+        <p>
+          Hopkins wrote “Pied Beauty” in praise of dappled, two-toned, contrasting things: skies streaked with more than
+          one color, the patched coat of a brinded cow. His point is that beauty often comes from different things set
+          side by side.
+        </p>
+        <p>
+          That idea sits at the heart of good design, where two colors in harmony can make a page feel calm and alive at
+          once. It also describes how I like to work: design and care, designer and client, two distinct parts that are
+          better together. A website looks its best when someone keeps looking after it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Features2
+    tagline="How I work"
+    title="What you can expect"
+    columns={3}
+    items={[
+      {
+        title: 'Direct and personal',
+        description: 'You work with me from the first conversation onward. No account managers, no hand-offs.',
+        icon: 'tabler:message-circle',
+      },
+      {
+        title: 'Clear and affordable',
+        description: 'Straightforward pricing and plain explanations, without jargon or surprise fees.',
+        icon: 'tabler:tag',
+      },
+      {
+        title: 'There for the long run',
+        description: 'Launch day is the beginning. I keep your site updated, secure, and looking its best.',
+        icon: 'tabler:heart-handshake',
+      },
+    ]}
+  />
+
+  <CallToAction
+    layout="banner"
+    actions={[{ variant: 'secondary', text: 'Get a free website mockup', href: '/contact' }]}
+  >
+    <Fragment slot="title">Let’s talk about your website</Fragment>
+    <Fragment slot="subtitle">I’d love to hear about your business and show you what’s possible.</Fragment>
+  </CallToAction>
+</Layout>
